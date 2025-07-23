@@ -189,24 +189,20 @@ export default function ApplyNowPage() {
   const [errorMessage, setErrorMessage] = useState("")
   const initRef = useRef(false)
   const [formData, setFormData] = useState({
-    // Basic info
+    entrepreneurAtHeart: "",
     firstName: "",
     lastName: "",
+    goalWithLaunching: "",
+    interestInSolarBusiness: "",
+    desiredMonthlyRevenue: "",
+    helpNeededMost: "",
+    currentMonthlyIncome: "",
+    priorityReason: "",
+    investmentWillingness: "",
     email: "",
     confirmEmail: "",
     phone: "",
-
-    // Question responses - updated field names
-    businessJourney: "",
-    interestReasons: [] as string[],
-    availableCapital: "",
-    mainGoal: "",
-    timeCommitment: "",
-    readyToMoveForward: "",
-    supportNeeded: [] as string[],
     strategyCallCommitment: "",
-    otherSupportNeeded: "", // Keep this for "Other" option
-
     // Hidden tracking fields
     fbc: "",
     fbp: "",
@@ -378,20 +374,20 @@ export default function ApplyNowPage() {
 
         // Create safe merged form data with the detected variant
         const mergedFormData = {
+          entrepreneurAtHeart: String(storedData?.entrepreneurAtHeart || ""),
           firstName: String(firstName || ""),
           lastName: String(lastName || ""),
+          goalWithLaunching: String(storedData?.goalWithLaunching || ""),
+          interestInSolarBusiness: String(storedData?.interestInSolarBusiness || ""),
+          desiredMonthlyRevenue: String(storedData?.desiredMonthlyRevenue || ""),
+          helpNeededMost: String(storedData?.helpNeededMost || ""),
+          currentMonthlyIncome: String(storedData?.currentMonthlyIncome || ""),
+          priorityReason: String(storedData?.priorityReason || ""),
+          investmentWillingness: String(storedData?.investmentWillingness || ""),
           email: String(email || ""),
-          phone: String(phone || ""),
-          businessJourney: String(storedData?.businessJourney || ""),
-          interestReasons: Array.isArray(storedData?.interestReasons) ? storedData.interestReasons : [],
-          availableCapital: String(storedData?.availableCapital || ""),
-          mainGoal: String(storedData?.mainGoal || ""),
-          timeCommitment: String(storedData?.timeCommitment || ""),
-          readyToMoveForward: String(storedData?.readyToMoveForward || ""),
-          supportNeeded: Array.isArray(storedData?.supportNeeded) ? storedData.supportNeeded : [],
-          strategyCallCommitment: String(storedData?.strategyCallCommitment || ""),
-          otherSupportNeeded: String(storedData?.otherSupportNeeded || ""),
           confirmEmail: String(storedData?.confirmEmail || ""),
+          phone: String(phone || ""),
+          strategyCallCommitment: String(storedData?.strategyCallCommitment || ""),
           fbc: String(storedData?.fbc || ""),
           fbp: String(storedData?.fbp || ""),
           userAgent: String(storedData?.userAgent || ""),
@@ -403,30 +399,21 @@ export default function ApplyNowPage() {
         let newStep = 1
         if (storedData) {
           try {
-            if (storedData.businessJourney) newStep = 2
-            if (
-              storedData.interestReasons &&
-              Array.isArray(storedData.interestReasons) &&
-              storedData.interestReasons.length > 0
-            )
-              newStep = 3
-            if (storedData.availableCapital) newStep = 4
-            if (storedData.mainGoal) newStep = 5
-            if (storedData.timeCommitment) newStep = 6
-            if (storedData.readyToMoveForward) newStep = 7
-            if (
-              storedData.supportNeeded &&
-              Array.isArray(storedData.supportNeeded) &&
-              storedData.supportNeeded.length > 0
-            )
-              newStep = 8
-            if (storedData.strategyCallCommitment) newStep = 9
-            if (storedData.firstName && storedData.lastName) newStep = 10 // Step 9
-            if (storedData.email) newStep = 11 // Step 10
-            if (storedData.phone) newStep = 12 // Step 11
+            if (storedData.entrepreneurAtHeart) newStep = 2
+            if (storedData.firstName && storedData.lastName) newStep = 3
+            if (storedData.goalWithLaunching) newStep = 4
+            if (storedData.interestInSolarBusiness) newStep = 5
+            if (storedData.desiredMonthlyRevenue) newStep = 6
+            if (storedData.helpNeededMost) newStep = 7
+            if (storedData.currentMonthlyIncome) newStep = 8
+            if (storedData.priorityReason) newStep = 9
+            if (storedData.investmentWillingness) newStep = 10
+            if (storedData.email) newStep = 11
+            if (storedData.confirmEmail) newStep = 12
+            if (storedData.phone) newStep = 13
 
             // Validate step is within bounds
-            if (newStep < 1 || newStep > 11 || isNaN(newStep)) {
+            if (newStep < 1 || newStep > 13 || isNaN(newStep)) {
               console.warn("Invalid step calculated, defaulting to 1:", newStep)
               newStep = 1
             }
@@ -485,20 +472,20 @@ export default function ApplyNowPage() {
 
         // Fallback: Set safe defaults
         setFormData({
+          entrepreneurAtHeart: "",
           firstName: "",
           lastName: "",
+          goalWithLaunching: "",
+          interestInSolarBusiness: "",
+          desiredMonthlyRevenue: "",
+          helpNeededMost: "",
+          currentMonthlyIncome: "",
+          priorityReason: "",
+          investmentWillingness: "",
           email: "",
           confirmEmail: "",
           phone: "",
-          businessJourney: "",
-          interestReasons: [],
-          availableCapital: "",
-          mainGoal: "",
-          timeCommitment: "",
-          readyToMoveForward: "",
-          supportNeeded: [],
           strategyCallCommitment: "",
-          otherSupportNeeded: "",
           fbc: "",
           fbp: "",
           userAgent: "",
@@ -573,20 +560,20 @@ export default function ApplyNowPage() {
 
       // Reset form state
       setFormData({
+        entrepreneurAtHeart: "",
         firstName: "",
         lastName: "",
+        goalWithLaunching: "",
+        interestInSolarBusiness: "",
+        desiredMonthlyRevenue: "",
+        helpNeededMost: "",
+        currentMonthlyIncome: "",
+        priorityReason: "",
+        investmentWillingness: "",
         email: "",
         confirmEmail: "",
         phone: "",
-        businessJourney: "",
-        interestReasons: [],
-        availableCapital: "",
-        mainGoal: "",
-        timeCommitment: "",
-        readyToMoveForward: "",
-        supportNeeded: [],
         strategyCallCommitment: "",
-        otherSupportNeeded: "",
         fbc: "",
         fbp: "",
         userAgent: "",
@@ -676,8 +663,8 @@ export default function ApplyNowPage() {
     // Check if this selection would disqualify the user
     const tempFormData = { ...formData, [name]: value }
     const wouldDisqualify =
-      (name === "currentPriority" && value === "Just exploring for now – not ready to commit yet") ||
-      (name === "investmentReadiness" && value === "No — I'm not sure I can commit to showing up")
+      (name === "entrepreneurAtHeart" && value === "No") ||
+      (name === "strategyCallCommitment" && value === "Maybe - I'm not sure if I'm serious about this")
 
     if (wouldDisqualify) {
       // Send partial data to webhook before redirecting
@@ -791,38 +778,44 @@ export default function ApplyNowPage() {
 
     // Get the answer based on the current step
     switch (currentStep) {
-      case 1: // Business Journey
-        answer = formData.businessJourney
+      case 1: // Entrepreneur at heart
+        answer = formData.entrepreneurAtHeart
         break
-      case 2: // Interest Reasons
-        answer = formData.interestReasons
-        break
-      case 3: // Available Capital
-        answer = formData.availableCapital
-        break
-      case 4: // Main Goal
-        answer = formData.mainGoal
-        break
-      case 5: // Time Commitment
-        answer = formData.timeCommitment
-        break
-      case 6: // Ready to Move Forward
-        answer = formData.readyToMoveForward
-        break
-      case 7: // Support Needed
-        answer = formData.supportNeeded
-        break
-      case 8: // Strategy Call Commitment
-        answer = formData.strategyCallCommitment
-        break
-      case 9: // Full Name
+      case 2: // Full name
         answer = `${formData.firstName} ${formData.lastName}`.trim()
+        break
+      case 3: // Goal with launching
+        answer = formData.goalWithLaunching
+        break
+      case 4: // Interest in solar business
+        answer = formData.interestInSolarBusiness
+        break
+      case 5: // Desired monthly revenue
+        answer = formData.desiredMonthlyRevenue
+        break
+      case 6: // Help needed most
+        answer = formData.helpNeededMost
+        break
+      case 7: // Current monthly income
+        answer = formData.currentMonthlyIncome
+        break
+      case 8: // Priority reason
+        answer = formData.priorityReason
+        break
+      case 9: // Investment willingness
+        answer = formData.investmentWillingness
         break
       case 10: // Email
         answer = formData.email
         break
-      case 11: // Phone
+      case 11: // Confirm email
+        answer = formData.confirmEmail
+        break
+      case 12: // Phone
         answer = formData.phone
+        break
+      case 13: // Strategy call commitment
+        answer = formData.strategyCallCommitment
         break
     }
 
@@ -843,31 +836,32 @@ export default function ApplyNowPage() {
 
   const validateCurrentStep = () => {
     switch (currentStep) {
-      case 1: // Business journey
-        return !!formData.businessJourney
-      case 2: // Interest reasons
-        return formData.interestReasons.length > 0
-      case 3: // Available capital
-        return !!formData.availableCapital
-      case 4: // Main goal
-        return !!formData.mainGoal
-      case 5: // Time commitment
-        return !!formData.timeCommitment
-      case 6: // Ready to move forward
-        return !!formData.readyToMoveForward
-      case 7: // Support needed
-        if (formData.supportNeeded.includes("Other (specify below)")) {
-          return !!(formData.supportNeeded.length > 0 && formData.otherSupportNeeded?.trim())
-        }
-        return formData.supportNeeded.length > 0
-      case 8: // Strategy call commitment
-        return !!formData.strategyCallCommitment
-      case 9: // Full name
+      case 1: // Entrepreneur at heart
+        return !!formData.entrepreneurAtHeart
+      case 2: // Full name
         return !!(formData.firstName.trim() && formData.lastName.trim())
+      case 3: // Goal with launching
+        return !!formData.goalWithLaunching
+      case 4: // Interest in solar business
+        return !!formData.interestInSolarBusiness
+      case 5: // Desired monthly revenue
+        return !!formData.desiredMonthlyRevenue.trim()
+      case 6: // Help needed most
+        return !!formData.helpNeededMost.trim()
+      case 7: // Current monthly income
+        return !!formData.currentMonthlyIncome
+      case 8: // Priority reason
+        return !!formData.priorityReason.trim()
+      case 9: // Investment willingness
+        return !!formData.investmentWillingness
       case 10: // Email
         return !!(formData.email.trim() && isValidEmail(formData.email))
-      case 11: // Phone
+      case 11: // Confirm email
+        return !!(formData.confirmEmail.trim() && formData.email === formData.confirmEmail)
+      case 12: // Phone
         return !!formData.phone.trim()
+      case 13: // Commitment to show up
+        return !!formData.strategyCallCommitment
       default:
         return false
     }
@@ -915,21 +909,18 @@ export default function ApplyNowPage() {
   }
 
   const shouldDisqualify = () => {
-    // Disqualify if they have less than $20,000 capital
-    if (formData.availableCapital === "Less than $10,000" || formData.availableCapital === "$10,000–$20,000") {
+    // Disqualify if they're not an entrepreneur at heart
+    if (formData.entrepreneurAtHeart === "No") {
       return true
     }
 
-    // Disqualify if they're just exploring and not sure yet
-    if (formData.readyToMoveForward === "Just exploring — not sure yet") {
+    // Disqualify if they have no income and no access to credit
+    if (formData.currentMonthlyIncome === "No income" && formData.investmentWillingness === "No - My cashflow is month to month and I have no access to credit") {
       return true
     }
 
     // Disqualify if they won't commit to strategy call
-    if (
-      formData.strategyCallCommitment === "No" ||
-      formData.strategyCallCommitment === "Only if I feel like it's a fit after watching the video"
-    ) {
+    if (formData.strategyCallCommitment === "Maybe - I'm not sure if I'm serious about this") {
       return true
     }
 
@@ -1013,13 +1004,14 @@ export default function ApplyNowPage() {
 
     // Check if at least one question has been answered
     const hasAnsweredQuestions =
-      formData.businessJourney ||
-      formData.interestReasons.length > 0 ||
-      formData.availableCapital ||
-      formData.mainGoal ||
-      formData.timeCommitment ||
-      formData.readyToMoveForward ||
-      formData.supportNeeded.length > 0 ||
+      formData.entrepreneurAtHeart ||
+      formData.goalWithLaunching ||
+      formData.interestInSolarBusiness ||
+      formData.desiredMonthlyRevenue ||
+      formData.helpNeededMost ||
+      formData.currentMonthlyIncome ||
+      formData.priorityReason ||
+      formData.investmentWillingness ||
       formData.strategyCallCommitment
 
     if (!hasAnsweredQuestions) {
@@ -1041,28 +1033,31 @@ export default function ApplyNowPage() {
       const formPayload = {
         firstName,
         lastName,
-        name: `${firstName} ${lastName}`, // Include both formats for compatibility
+        name: `${firstName} ${lastName}`,
         email,
+        confirmEmail: formData.confirmEmail,
         phone,
-        businessJourney: formData.businessJourney,
-        interestReasons: formData.interestReasons,
-        availableCapital: formData.availableCapital,
-        mainGoal: formData.mainGoal,
-        timeCommitment: formData.timeCommitment,
-        readyToMoveForward: formData.readyToMoveForward,
-        supportNeeded: formData.supportNeeded,
+        entrepreneurAtHeart: formData.entrepreneurAtHeart,
+        goalWithLaunching: formData.goalWithLaunching,
+        interestInSolarBusiness: formData.interestInSolarBusiness,
+        desiredMonthlyRevenue: formData.desiredMonthlyRevenue,
+        helpNeededMost: formData.helpNeededMost,
+        currentMonthlyIncome: formData.currentMonthlyIncome,
+        priorityReason: formData.priorityReason,
+        investmentWillingness: formData.investmentWillingness,
         strategyCallCommitment: formData.strategyCallCommitment,
-        otherSupportNeeded: formData.otherSupportNeeded,
+        // Hidden/tracking fields
+        fbc: formData.fbc || null,
+        fbp: formData.fbp || null,
+        userAgent: formData.userAgent || null,
+        ip: formData.ip || null,
+        ab_variant: landingPageInfo.variant,
         source: "renewable_energy_questionnaire",
         timestamp: new Date().toISOString(),
         disqualified: shouldDisqualify(),
         qualified: !shouldDisqualify(),
-
-        // Enhanced path tracking using stored landing page info
         visitedPath: landingPageInfo.path,
         landingPageVariant: landingPageInfo.variant,
-
-        // A/B Test specific data
         ab_test_variant: (() => {
           if (landingPageInfo.path === "/a") return "a"
           if (landingPageInfo.path === "/1") return "1"
@@ -1073,22 +1068,11 @@ export default function ApplyNowPage() {
         is_variant_a: landingPageInfo.path === "/a",
         is_variant_1: landingPageInfo.path === "/1",
         is_root_redirect: landingPageInfo.path === "/",
-
-        // UTM parameters
         utm_source: utmParams.utm_source || null,
         utm_campaign: utmParams.utm_campaign || null,
         utm_medium: utmParams.utm_medium || null,
         utm_content: utmParams.utm_content || null,
         utm_term: utmParams.utm_term || null,
-
-        // Add tracking data
-        fbc: formData.fbc || null,
-        fbp: formData.fbp || null,
-        userAgent: formData.userAgent || null,
-        ip: formData.ip || null,
-
-        // Updated ab_variant to reflect actual landing page variant
-        ab_variant: landingPageInfo.variant,
         variant_source: "applynow_form",
         variant_timestamp: new Date().toISOString(),
       }
@@ -1139,28 +1123,22 @@ export default function ApplyNowPage() {
 
         // Create a webhook payload that includes both the contact info and questionnaire responses
         const webhookPayload = {
-          // Contact information from the form
           name: `${formData.firstName} ${formData.lastName}`.trim(),
           email: formData.email,
+          confirmEmail: formData.confirmEmail,
           phone: formData.phone,
           event_id: eventId,
-
-          // Questionnaire responses
-          businessJourney: formData.businessJourney,
-          interestReasons: formData.interestReasons,
-          availableCapital: formData.availableCapital,
-          mainGoal: formData.mainGoal,
-          timeCommitment: formData.timeCommitment,
-          readyToMoveForward: formData.readyToMoveForward,
-          supportNeeded: formData.supportNeeded,
+          entrepreneurAtHeart: formData.entrepreneurAtHeart,
+          goalWithLaunching: formData.goalWithLaunching,
+          interestInSolarBusiness: formData.interestInSolarBusiness,
+          desiredMonthlyRevenue: formData.desiredMonthlyRevenue,
+          helpNeededMost: formData.helpNeededMost,
+          currentMonthlyIncome: formData.currentMonthlyIncome,
+          priorityReason: formData.priorityReason,
+          investmentWillingness: formData.investmentWillingness,
           strategyCallCommitment: formData.strategyCallCommitment,
-          otherSupportNeeded: formData.otherSupportNeeded,
-
-          // Enhanced path tracking for CAPI webhook using stored landing page info
           visitedPath: landingPageInfo.path,
           landingPageVariant: landingPageInfo.variant,
-
-          // A/B Test specific data for CAPI
           ab_test_variant: (() => {
             if (landingPageInfo.path === "/a") return "a"
             if (landingPageInfo.path === "/1") return "1"
@@ -1171,28 +1149,20 @@ export default function ApplyNowPage() {
           is_variant_a: landingPageInfo.path === "/a",
           is_variant_1: landingPageInfo.path === "/1",
           is_root_redirect: landingPageInfo.path === "/",
-
-          // UTM parameters
           utm_source: utmParams.utm_source || null,
           utm_campaign: utmParams.utm_campaign || null,
           utm_medium: utmParams.utm_medium || null,
           utm_content: utmParams.utm_content || null,
           utm_term: utmParams.utm_term || null,
-
-          // Enhanced tracking data
           fbc: formData.fbc || null,
           fbp: formData.fbp || null,
           userAgent: formData.userAgent || null,
           ip: formData.ip || null,
-
-          // Metadata with updated ab_variant
           source: "renewable_energy_questionnaire",
           submittedFrom: window.location.href,
           submittedAt: new Date().toISOString(),
           disqualified: shouldDisqualify(),
           qualified: !shouldDisqualify(),
-
-          // Updated ab_variant to reflect actual landing page variant
           ab_variant: landingPageInfo.variant,
           variant_source: "applynow_form",
           variant_timestamp: new Date().toISOString(),
@@ -1483,80 +1453,25 @@ export default function ApplyNowPage() {
               {currentStep === 1 && (
                 <div className="space-y-5 sm:space-y-6 animate-fadeIn">
                   <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    Where are you currently in your business journey?
+                    1. Are you an "entrepreneur at heart" who's looking to launch and scale your own online business (Solar Sales Business)?*
                   </h3>
 
                   <div className="space-y-3 sm:space-y-4">
                     <div className="grid grid-cols-1 gap-3 sm:gap-4">
                       <SelectionBox
-                        selected={formData.businessJourney === "I have a job and want to build something on the side"}
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "businessJourney",
-                            "I have a job and want to build something on the side",
-                          )
-                        }
+                        selected={formData.entrepreneurAtHeart === "Yes"}
+                        onChange={() => handleSingleOptionChange("entrepreneurAtHeart", "Yes")}
                       >
                         <div className="flex items-center">
-                          <span className="text-green-500 mr-2">✅</span>I have a job and want to build something on the
-                          side
+                          <span className="text-green-500 mr-2">✅</span>Yes
                         </div>
                       </SelectionBox>
                       <SelectionBox
-                        selected={formData.businessJourney === "I've tried other online businesses but nothing stuck"}
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "businessJourney",
-                            "I've tried other online businesses but nothing stuck",
-                          )
-                        }
+                        selected={formData.entrepreneurAtHeart === "No"}
+                        onChange={() => handleSingleOptionChange("entrepreneurAtHeart", "No")}
                       >
                         <div className="flex items-center">
-                          <span className="text-green-500 mr-2">✅</span>
-                          I've tried other online businesses but nothing stuck
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={
-                          formData.businessJourney === "I currently run a business but want something more passive"
-                        }
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "businessJourney",
-                            "I currently run a business but want something more passive",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="text-green-500 mr-2">✅</span>I currently run a business but want something
-                          more passive
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.businessJourney === "I've looked into solar but never took action"}
-                        onChange={() =>
-                          handleSingleOptionChange("businessJourney", "I've looked into solar but never took action")
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="text-green-500 mr-2">✅</span>
-                          I've looked into solar but never took action
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={
-                          formData.businessJourney === "I'm actively looking for the right opportunity to invest in"
-                        }
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "businessJourney",
-                            "I'm actively looking for the right opportunity to invest in",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="text-green-500 mr-2">✅</span>
-                          I'm actively looking for the right opportunity to invest in
+                          <span className="text-red-500 mr-2">❌</span>No
                         </div>
                       </SelectionBox>
                     </div>
@@ -1578,538 +1493,7 @@ export default function ApplyNowPage() {
               {currentStep === 2 && (
                 <div className="space-y-5 sm:space-y-6 animate-fadeIn">
                   <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    Why are you interested in this solar business opportunity?{" "}
-                    (Select all that apply)
-                  </h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                      <SelectionBox
-                        selected={formData.interestReasons.includes("I want to build income outside of a 9–5")}
-                        onChange={() =>
-                          handleCheckboxChange("interestReasons", "I want to build income outside of a 9–5")
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">✅</span>I want to build income outside of a 9–5
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.interestReasons.includes(
-                          "I'm looking for something more stable than crypto/eComm/etc",
-                        )}
-                        onChange={() =>
-                          handleCheckboxChange(
-                            "interestReasons",
-                            "I'm looking for something more stable than crypto/eComm/etc",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">✅</span>I'm looking for something more stable than crypto/eComm/etc
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.interestReasons.includes(
-                          "I want a proven system I don't have to build from scratch",
-                        )}
-                        onChange={() =>
-                          handleCheckboxChange(
-                            "interestReasons",
-                            "I want a proven system I don't have to build from scratch",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">✅</span>I want a proven system I don't have to build from scratch
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.interestReasons.includes("I want time freedom and location flexibility")}
-                        onChange={() =>
-                          handleCheckboxChange("interestReasons", "I want time freedom and location flexibility")
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">✅</span>I want time freedom and location flexibility
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.interestReasons.includes(
-                          "I'm interested in the long-term growth of clean energy",
-                        )}
-                        onChange={() =>
-                          handleCheckboxChange(
-                            "interestReasons",
-                            "I'm interested in the long-term growth of clean energy",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">✅</span>I'm interested in the long-term growth of clean energy
-                        </div>
-                      </SelectionBox>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 3 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    How much capital do you currently have access to for launching a business like this?
-                  </h3>
-
-                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                    <SelectionBox
-                      selected={formData.availableCapital === "Less than $10,000"}
-                      onChange={() => handleSingleOptionChange("availableCapital", "Less than $10,000")}
-                    >
-                      <div className="flex items-center">
-                        <span className="text-red-500 mr-2">🔘</span>
-                        Less than $10,000
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.availableCapital === "$10,000–$20,000"}
-                      onChange={() => handleSingleOptionChange("availableCapital", "$10,000–$20,000")}
-                    >
-                      <div className="flex items-center">
-                        <span className="text-red-500 mr-2">🔘</span>
-                        $10,000–$20,000
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.availableCapital === "$20,000–$30,000"}
-                      onChange={() => handleSingleOptionChange("availableCapital", "$20,000–$30,000")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>
-                        $20,000–$30,000
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.availableCapital === "$30,000–$50,000"}
-                      onChange={() => handleSingleOptionChange("availableCapital", "$30,000–$50,000")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>
-                        $30,000–$50,000
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.availableCapital === "$50,000+"}
-                      onChange={() => handleSingleOptionChange("availableCapital", "$50,000+")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>
-                        $50,000+
-                      </div>
-                    </SelectionBox>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 4 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    What's your main goal with this opportunity?
-                  </h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                      <SelectionBox
-                        selected={formData.mainGoal === "Build a second income stream"}
-                        onChange={() => handleSingleOptionChange("mainGoal", "Build a second income stream")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Build a second income stream
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.mainGoal === "Transition out of my job"}
-                        onChange={() => handleSingleOptionChange("mainGoal", "Transition out of my job")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Transition out of my job
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.mainGoal === "Replace or surpass my current income"}
-                        onChange={() => handleSingleOptionChange("mainGoal", "Replace or surpass my current income")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Replace or surpass my current income
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.mainGoal === "Build long-term, hands-free income"}
-                        onChange={() => handleSingleOptionChange("mainGoal", "Build long-term, hands-free income")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Build long-term, hands-free income
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.mainGoal === "Not sure yet — just exploring"}
-                        onChange={() => handleSingleOptionChange("mainGoal", "Not sure yet — just exploring")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Not sure yet — just exploring
-                        </div>
-                      </SelectionBox>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 5 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    Do you have 2–3 hours per week to oversee your solar business if we handle the rest?
-                  </h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                      <SelectionBox
-                        selected={formData.timeCommitment === "Yes"}
-                        onChange={() => handleSingleOptionChange("timeCommitment", "Yes")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Yes
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.timeCommitment === "No"}
-                        onChange={() => handleSingleOptionChange("timeCommitment", "No")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>No
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.timeCommitment === "Depends on what that looks like"}
-                        onChange={() => handleSingleOptionChange("timeCommitment", "Depends on what that looks like")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Depends on what that looks like
-                        </div>
-                      </SelectionBox>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 6 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    How soon would you be ready to move forward if everything checks out?
-                  </h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                      <SelectionBox
-                        selected={formData.readyToMoveForward === "ASAP — I've been looking for something like this"}
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "readyToMoveForward",
-                            "ASAP — I've been looking for something like this",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>ASAP — I've been looking for something like this
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.readyToMoveForward === "Within 1–2 weeks"}
-                        onChange={() => handleSingleOptionChange("readyToMoveForward", "Within 1–2 weeks")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Within 1–2 weeks
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.readyToMoveForward === "Within 30 days"}
-                        onChange={() => handleSingleOptionChange("readyToMoveForward", "Within 30 days")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Within 30 days
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.readyToMoveForward === "Just exploring — not sure yet"}
-                        onChange={() => handleSingleOptionChange("readyToMoveForward", "Just exploring — not sure yet")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Just exploring — not sure yet
-                        </div>
-                      </SelectionBox>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 7 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    We handle the heavy lifting... but where would you value additional clarity or support before moving
-                    forward? (Select all that apply)
-                  </h3>
-
-                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes(
-                        "Understanding the business model and earning potential",
-                      )}
-                      onChange={() =>
-                        handleCheckboxChange("supportNeeded", "Understanding the business model and earning potential")
-                      }
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>Understanding the{" "}
-                        business model and earning potential
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes("How we generate and qualify solar leads")}
-                      onChange={() => handleCheckboxChange("supportNeeded", "How we generate and qualify solar leads")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>How we generate and qualify solar leads
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes("Legal, compliance, and business structure")}
-                      onChange={() =>
-                        handleCheckboxChange("supportNeeded", "Legal, compliance, and business structure")
-                      }
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>Legal, compliance, and business structure
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes("What the weekly time commitment looks like")}
-                      onChange={() =>
-                        handleCheckboxChange("supportNeeded", "What the weekly time commitment looks like")
-                      }
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>What the weekly time commitment looks like
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes("Long-term scalability and exit potential")}
-                      onChange={() => handleCheckboxChange("supportNeeded", "Long-term scalability and exit potential")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>Long-term scalability and exit potential
-                      </div>
-                    </SelectionBox>
-                    <SelectionBox
-                      selected={formData.supportNeeded.includes("Other (specify below)")}
-                      onChange={() => handleCheckboxChange("supportNeeded", "Other (specify below)")}
-                    >
-                      <div className="flex items-center">
-                        <span className="mr-2">🔘</span>Other (specify below)
-                      </div>
-                    </SelectionBox>
-                  </div>
-
-                  {formData.supportNeeded.includes("Other (specify below)") && (
-                    <div className="mt-4">
-                      <textarea
-                        name="otherSupportNeeded"
-                        value={formData.otherSupportNeeded || ""}
-                        onChange={handleChange}
-                        placeholder="Please specify what other support you need..."
-                        className="w-full h-24 p-4 bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] rounded-lg resize-none"
-                        style={{
-                          WebkitTextFillColor: "#E7C078",
-                          backgroundColor: "#0A0A0A !important",
-                        }}
-                      />
-                    </div>
-                  )}
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {currentStep === 8 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    If we offer you a private strategy call, are you 100% committed to showing up on time?
-                  </h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4">
-                      <SelectionBox
-                        selected={formData.strategyCallCommitment === "Yes"}
-                        onChange={() => handleSingleOptionChange("strategyCallCommitment", "Yes")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Yes
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={formData.strategyCallCommitment === "No"}
-                        onChange={() => handleSingleOptionChange("strategyCallCommitment", "No")}
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>No
-                        </div>
-                      </SelectionBox>
-                      <SelectionBox
-                        selected={
-                          formData.strategyCallCommitment === "Only if I feel like it's a fit after watching the video"
-                        }
-                        onChange={() =>
-                          handleSingleOptionChange(
-                            "strategyCallCommitment",
-                            "Only if I feel like it's a fit after watching the video",
-                          )
-                        }
-                      >
-                        <div className="flex items-center">
-                          <span className="mr-2">🔘</span>Only if I feel like it's a fit after watching the video
-                        </div>
-                      </SelectionBox>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between mt-6 sm:mt-8">
-                    <Button
-                      type="button"
-                      onClick={prevStep}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
-                    >
-                      Back
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={nextStep}
-                      disabled={!validateCurrentStep()}
-                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
-                    >
-                      Continue
-                      <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {/* Question 9: Full Name */}
-              {currentStep === 9 && (
-                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    What is your full name?
+                    2. What's your full name?
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -2118,7 +1502,7 @@ export default function ApplyNowPage() {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleChange}
-                      placeholder="Enter your first name"
+                      placeholder="First Name"
                       autoComplete="given-name"
                       className="bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] h-12 text-base px-4 rounded-lg"
                       style={{
@@ -2132,7 +1516,7 @@ export default function ApplyNowPage() {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleChange}
-                      placeholder="Enter your last name"
+                      placeholder="Last Name"
                       autoComplete="family-name"
                       className="bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] h-12 text-base px-4 rounded-lg"
                       style={{
@@ -2162,12 +1546,388 @@ export default function ApplyNowPage() {
                   </div>
                 </div>
               )}
+              {currentStep === 3 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    3. Which of the following best describes your goal with launching a marketing agency?
+                  </h3>
 
-              {/* Question 10: Email */}
+                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                    <SelectionBox
+                      selected={formData.goalWithLaunching === "I want the option to leave my current job and work whenever/wherever I am"}
+                      onChange={() => handleSingleOptionChange("goalWithLaunching", "I want the option to leave my current job and work whenever/wherever I am")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I want the option to leave my current job and work whenever/wherever I am
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.goalWithLaunching === "I'd like a career with the opportunity to create passive income and financial confidence"}
+                      onChange={() => handleSingleOptionChange("goalWithLaunching", "I'd like a career with the opportunity to create passive income and financial confidence")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I'd like a career with the opportunity to create passive income and financial confidence
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.goalWithLaunching === "I want to take my current solar business from side-gig to full time wealth generating machine"}
+                      onChange={() => handleSingleOptionChange("goalWithLaunching", "I want to take my current solar business from side-gig to full time wealth generating machine")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I want to take my current solar business from side-gig to full time wealth generating machine
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.goalWithLaunching === "I'd like to see explosive growth in my current solar business"}
+                      onChange={() => handleSingleOptionChange("goalWithLaunching", "I'd like to see explosive growth in my current solar business")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I'd like to see explosive growth in my current solar business
+                      </div>
+                    </SelectionBox>
+                  </div>
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 4 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    4. What makes you interested in Launching Your Solar Million Dollar Sales business specifically, though? Why is it compelling to you?
+                  </h3>
+
+                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                    <SelectionBox
+                      selected={formData.interestInSolarBusiness === "I like the idea of being the PARTNER of someone with a proven track record who is invested in my success instead of feeling like I'm another client in someone else's course"}
+                      onChange={() => handleSingleOptionChange("interestInSolarBusiness", "I like the idea of being the PARTNER of someone with a proven track record who is invested in my success instead of feeling like I'm another client in someone else's course")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I like the idea of being the PARTNER of someone with a proven track record who is invested in my success instead of feeling like I'm another client in someone else's course
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.interestInSolarBusiness === "I want experts to grind for me and build me a wildly successful solar biz from scratch"}
+                      onChange={() => handleSingleOptionChange("interestInSolarBusiness", "I want experts to grind for me and build me a wildly successful solar biz from scratch")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I want experts to grind for me and build me a wildly successful solar biz from scratch
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.interestInSolarBusiness === "I want to focus on building a business instead of struggling to generate leads/appts all day every day"}
+                      onChange={() => handleSingleOptionChange("interestInSolarBusiness", "I want to focus on building a business instead of struggling to generate leads/appts all day every day")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        I want to focus on building a business instead of struggling to generate leads/appts all day every day
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.interestInSolarBusiness === "Opportunity: I can partner with a team that has already done this hundreds of times over"}
+                      onChange={() => handleSingleOptionChange("interestInSolarBusiness", "Opportunity: I can partner with a team that has already done this hundreds of times over")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>
+                        Opportunity: I can partner with a team that has already done this hundreds of times over
+                      </div>
+                    </SelectionBox>
+                  </div>
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 5 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    5. What is your desired monthly revenue?
+                  </h3>
+
+                  <input
+                    id="desiredMonthlyRevenue"
+                    name="desiredMonthlyRevenue"
+                    value={formData.desiredMonthlyRevenue}
+                    onChange={handleChange}
+                    placeholder="Enter your desired monthly revenue (e.g., $10,000, $25,000, $50,000+)"
+                    className="w-full bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] h-12 text-base px-4 rounded-lg"
+                    style={{
+                      WebkitTextFillColor: "#E7C078",
+                      backgroundColor: "#0A0A0A !important",
+                    }}
+                  />
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 6 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    6. What do you believe you need the MOST with help right now in order to grow and hit your desired monthly revenue?
+                  </h3>
+
+                  <textarea
+                    id="helpNeededMost"
+                    name="helpNeededMost"
+                    value={formData.helpNeededMost}
+                    onChange={handleChange}
+                    placeholder="Describe what you need most help with to achieve your revenue goals..."
+                    className="w-full h-32 p-4 bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] rounded-lg resize-none"
+                    style={{
+                      WebkitTextFillColor: "#E7C078",
+                      backgroundColor: "#0A0A0A !important",
+                    }}
+                  />
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 7 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    7. What is your CURRENT monthly income?
+                  </h3>
+
+                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "No income"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "No income")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>No income
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "Under $2.5k"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "Under $2.5k")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>Under $2.5k
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "$2.5k - $5k/mo"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "$2.5k - $5k/mo")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>$2.5k - $5k/mo
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "$5k - $7.5k/mo"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "$5k - $7.5k/mo")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>$5k - $7.5k/mo
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "$7.5k - $10k/mo"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "$7.5k - $10k/mo")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>$7.5k - $10k/mo
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.currentMonthlyIncome === "$10k+"}
+                      onChange={() => handleSingleOptionChange("currentMonthlyIncome", "$10k+")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>$10k+
+                      </div>
+                    </SelectionBox>
+                  </div>
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 8 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    8. What is happening in your life right now that makes launching a successful marketing agency a priority? This question is required.
+                  </h3>
+
+                  <textarea
+                    id="priorityReason"
+                    name="priorityReason"
+                    value={formData.priorityReason}
+                    onChange={handleChange}
+                    placeholder="Tell us what's happening in your life that makes this a priority right now..."
+                    className="w-full h-32 p-4 bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] rounded-lg resize-none"
+                    style={{
+                      WebkitTextFillColor: "#E7C078",
+                      backgroundColor: "#0A0A0A !important",
+                    }}
+                  />
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {currentStep === 9 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    9. If we were able to build a profitable remote solar business for you — completely done-for-you by our expert team — with the potential to generate 6-7fig/year in commissions within 90 days, guaranteed in writing… would you be willing (and able) to invest in getting the help to make that happen?
+                  </h3>
+
+                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                    <SelectionBox
+                      selected={formData.investmentWillingness === "Yes - I have the cashflow to invest in myself"}
+                      onChange={() => handleSingleOptionChange("investmentWillingness", "Yes - I have the cashflow to invest in myself")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>Yes - I have the cashflow to invest in myself
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.investmentWillingness === "Yes - I may not have the cashflow, but I'm resourceful and/or have access to credit"}
+                      onChange={() => handleSingleOptionChange("investmentWillingness", "Yes - I may not have the cashflow, but I'm resourceful and/or have access to credit")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>Yes - I may not have the cashflow, but I'm resourceful and/or have access to credit
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.investmentWillingness === "No - My cashflow is month to month and I have no access to credit"}
+                      onChange={() => handleSingleOptionChange("investmentWillingness", "No - My cashflow is month to month and I have no access to credit")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>No - My cashflow is month to month and I have no access to credit
+                      </div>
+                    </SelectionBox>
+                  </div>
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
               {currentStep === 10 && (
                 <div className="space-y-5 sm:space-y-6 animate-fadeIn">
                   <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    What is your email address?
+                    10. What is your email?
                   </h3>
 
                   <input
@@ -2206,11 +1966,52 @@ export default function ApplyNowPage() {
                 </div>
               )}
 
-              {/* Question 11: Phone */}
               {currentStep === 11 && (
                 <div className="space-y-5 sm:space-y-6 animate-fadeIn">
                   <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
-                    What is your phone number?
+                    11. Confirm email
+                  </h3>
+
+                  <input
+                    id="confirmEmail"
+                    name="confirmEmail"
+                    type="email"
+                    value={formData.confirmEmail}
+                    onChange={handleChange}
+                    placeholder="Confirm your email address"
+                    autoComplete="email"
+                    className="w-full bg-[#0A0A0A] border border-[#333] focus:border-[#C7A052] focus:ring-[#C7A052] text-[#E7C078] h-12 text-base px-4 rounded-lg"
+                    style={{
+                      WebkitTextFillColor: "#E7C078",
+                      backgroundColor: "#0A0A0A !important",
+                    }}
+                  />
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {currentStep === 12 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    12. What is your best phone number?
                   </h3>
 
                   <input
@@ -2227,6 +2028,52 @@ export default function ApplyNowPage() {
                       backgroundColor: "#0A0A0A !important",
                     }}
                   />
+
+                  <div className="flex justify-between mt-6 sm:mt-8">
+                    <Button
+                      type="button"
+                      onClick={prevStep}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-transparent border border-white/30 text-white hover:bg-white/10 rounded-lg transition-all duration-300 text-base"
+                    >
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={!validateCurrentStep()}
+                      className="w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-2.5 bg-gradient-to-r from-[#7A5C2E] to-[#C7A052] hover:from-[#8B6B38] hover:to-[#D4AF61] text-white rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                    >
+                      Continue
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {currentStep === 13 && (
+                <div className="space-y-5 sm:space-y-6 animate-fadeIn">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#C7A052] mb-4 sm:mb-6 p-3 sm:p-4 border border-[#C7A052]/30 bg-[#C7A052]/10 rounded-lg shadow-inner animate-typewriter">
+                    13. Last question - We respect your time & hope you'll respect ours. If you qualify for a call with our team, do you agree to show up on time? We DO NOT reschedule no-shows
+                  </h3>
+
+                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                    <SelectionBox
+                      selected={formData.strategyCallCommitment === "Yes - I have double checked my calendar and will commit 100% to the time I choose"}
+                      onChange={() => handleSingleOptionChange("strategyCallCommitment", "Yes - I have double checked my calendar and will commit 100% to the time I choose")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>Yes - I have double checked my calendar and will commit 100% to the time I choose
+                      </div>
+                    </SelectionBox>
+                    <SelectionBox
+                      selected={formData.strategyCallCommitment === "Maybe - I'm not sure if I'm serious about this"}
+                      onChange={() => handleSingleOptionChange("strategyCallCommitment", "Maybe - I'm not sure if I'm serious about this")}
+                    >
+                      <div className="flex items-center">
+                        <span className="mr-2">🔘</span>Maybe - I'm not sure if I'm serious about this
+                      </div>
+                    </SelectionBox>
+                  </div>
 
                   <div className="flex justify-between mt-6 sm:mt-8">
                     <Button

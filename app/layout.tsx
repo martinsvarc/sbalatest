@@ -117,7 +117,7 @@ export default function RootLayout({
     <html lang="en" className={`${systemSerif.variable} ${systemSans.variable} ${balboa.variable}`}>
       <head>
         {/* Preload critical fonts to prevent FOUT */}
-        <link rel="preload" href="/fonts/Balboa-Bold.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="./fonts/Balboa-Bold.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
 
         {/* DNS prefetch for external resources */}
         <link rel="dns-prefetch" href="//fast.wistia.net" />
